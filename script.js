@@ -292,7 +292,7 @@ cartItemsEl.addEventListener('click', (e) => {
   if (!button) return;
   const index = Number(button.closest('.cart-item').dataset.index);
   const action = button.dataset.action;
-  if (action === 'inc') cart[index].qty = Math.min(20, cart[index].qty + 1);
+  if (action === 'inc') cart[index].qty = Math.min(cart[index].max || 20, cart[index].qty + 1);
   if (action === 'dec') cart[index].qty -= 1;
   if (action === 'remove' || cart[index].qty < 1) cart.splice(index, 1);
   saveCart();
@@ -353,7 +353,7 @@ orderForm.addEventListener('submit', (e) => {
     Despacho: delivery === 'despacho' ? 'Sí, despacho RM ($4.000, 5 días hábiles)' : `No, ${PICKUP_LABEL}`
   };
   cart.forEach((item, i) => {
-    payload[`Café ${i + 1}`] = `${item.qty} x ${item.name}, formato ${itemFormat(item)}, ${formatCLP(item.price)} c/u = ${formatCLP(item.price * item.qty)}`;
+    payload[`Producto ${i + 1}`] = `${item.qty} x ${item.name}, formato ${itemFormat(item)}, ${formatCLP(item.price)} c/u = ${formatCLP(item.price * item.qty)}`;
   });
   Object.assign(payload, {
     Subtotal: formatCLP(cartSubtotal()),

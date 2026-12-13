@@ -1569,3 +1569,12 @@ body.xmas-popup-open { overflow: hidden; }
   .hero-xmas { font-size: .95rem; padding: 10px 14px; }
   .hero-logo-card::after { width: 60px; height: 45px; right: -22px; top: -16px; }
 }
+/* Packs navideños en el carrito */
+.xmas-add { text-align: center; }
+.xmas-wa { align-self: center; color: #128C4A; font-weight: 700; font-size: .95rem; text-decoration: underline; padding: 4px 0; }
+.xmas-wa::before { content: "💬 "; }
+.pack-modal-img { height: 260px; object-position: center 30%; }
+.pack-note { font-size: .88rem; color: var(--text-light); margin: -6px 0 14px; }
+#packMax { margin: 12px 0 0; text-align: center; }
+.product-option:has(input:disabled) { opacity: .45; cursor: not-allowed; }
+.xmas-how .btn + .btn { margin-left: 10px; }

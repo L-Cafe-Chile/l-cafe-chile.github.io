@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261213a">
+  <link rel="stylesheet" href="styles.css?v=20261213b">
 </head>
 <body data-page="navidad">
 
@@ -30,7 +30,7 @@
         <li><a href="index.html#productos">Productos y Servicios</a></li>
         <li><a href="index.html#nosotros">Nosotros</a></li>
         <li><a href="index.html#contacto">Contacto</a></li>
-        <li><a href="index.html#pedido" class="nav-cart">Mi pedido</a></li>
+        <li><a href="index.html#pedido" class="nav-cart">Mi pedido <span class="cart-count" id="cartCount" hidden>0</span></a></li>
       </ul>
     </div>
   </nav>
@@ -62,7 +62,8 @@
             <p class="xmas-card-sub">Filtrado lento para la Nochebuena</p>
             <p>Chemex Classic de 6 tazas y 250 g de Valentina, dulce y delicado. La Chemex va sin filtros; sirven los de 6 tazas.</p>
             <div class="xmas-price"><strong>$59.990</strong><span class="xmas-sep">por separado <s>$65.980</s></span></div>
-            <a class="btn xmas-btn" href="https://wa.me/56982357332?text=Hola%21%20Quiero%20el%20pack%20navide%C3%B1o%20Noche%20de%20Filtro%20%28%2459.990%29." target="_blank" rel="noopener">Pedir por WhatsApp</a>
+            <button type="button" class="btn btn-primary xmas-add" data-pack="noche-de-filtro">Agregar al pedido</button>
+            <a class="xmas-wa" href="https://wa.me/56982357332?text=Hola%21%20Tengo%20una%20consulta%20sobre%20el%20pack%20navide%C3%B1o%20Noche%20de%20Filtro%20%28%2459.990%29." target="_blank" rel="noopener">Consultar por WhatsApp</a>
           </div>
         </article>
         <article class="xmas-card" id="sobremesa-del-24">
@@ -73,7 +74,8 @@
             <p class="xmas-card-sub">Café para toda la familia después de la cena</p>
             <p>Prensa francesa Bialetti de 1 litro, que rinde para toda la mesa, con un kilo de Café 27, equilibrado. Si el 25 hace calor, también sirve para cold brew.</p>
             <div class="xmas-price"><strong>$64.990</strong><span class="xmas-sep">por separado <s>$70.990</s></span></div>
-            <a class="btn xmas-btn" href="https://wa.me/56982357332?text=Hola%21%20Quiero%20el%20pack%20navide%C3%B1o%20Sobremesa%20del%2024%20%28%2464.990%29." target="_blank" rel="noopener">Pedir por WhatsApp</a>
+            <button type="button" class="btn btn-primary xmas-add" data-pack="sobremesa-del-24">Agregar al pedido</button>
+            <a class="xmas-wa" href="https://wa.me/56982357332?text=Hola%21%20Tengo%20una%20consulta%20sobre%20el%20pack%20navide%C3%B1o%20Sobremesa%20del%2024%20%28%2464.990%29." target="_blank" rel="noopener">Consultar por WhatsApp</a>
           </div>
         </article>
         <article class="xmas-card" id="uno-pa-ti-uno-pa-mi">
@@ -84,7 +86,8 @@
             <p class="xmas-card-sub">Dos vasos y un café para compartir</p>
             <p>Set de 2 vasos de doble vidrio para espresso o cortado, con 250 g de Plutonio, intenso y con cuerpo. Para regalar de a dos.</p>
             <div class="xmas-price"><strong>$19.990</strong><span class="xmas-sep">por separado <s>$21.980</s></span></div>
-            <a class="btn xmas-btn" href="https://wa.me/56982357332?text=Hola%21%20Quiero%20el%20pack%20navide%C3%B1o%20Uno%20pa%27%20ti%2C%20uno%20pa%27%20m%C3%AD%20%28%2419.990%29." target="_blank" rel="noopener">Pedir por WhatsApp</a>
+            <button type="button" class="btn btn-primary xmas-add" data-pack="uno-pa-ti-uno-pa-mi">Agregar al pedido</button>
+            <a class="xmas-wa" href="https://wa.me/56982357332?text=Hola%21%20Tengo%20una%20consulta%20sobre%20el%20pack%20navide%C3%B1o%20Uno%20pa%27%20ti%2C%20uno%20pa%27%20m%C3%AD%20%28%2419.990%29." target="_blank" rel="noopener">Consultar por WhatsApp</a>
           </div>
         </article>
         <article class="xmas-card" id="molienda-de-nochebuena">
@@ -95,7 +98,8 @@
             <p class="xmas-card-sub">Molido en casa, justo antes de preparar</p>
             <p>Molinillo manual Bialetti y 250 g de Plutonio en grano. Moler justo antes de preparar cambia la taza.</p>
             <div class="xmas-price"><strong>$37.990</strong><span class="xmas-sep">por separado <s>$41.980</s></span></div>
-            <a class="btn xmas-btn" href="https://wa.me/56982357332?text=Hola%21%20Quiero%20el%20pack%20navide%C3%B1o%20Molienda%20de%20Nochebuena%20%28%2437.990%29." target="_blank" rel="noopener">Pedir por WhatsApp</a>
+            <button type="button" class="btn btn-primary xmas-add" data-pack="molienda-de-nochebuena">Agregar al pedido</button>
+            <a class="xmas-wa" href="https://wa.me/56982357332?text=Hola%21%20Tengo%20una%20consulta%20sobre%20el%20pack%20navide%C3%B1o%20Molienda%20de%20Nochebuena%20%28%2437.990%29." target="_blank" rel="noopener">Consultar por WhatsApp</a>
           </div>
         </article>
         <article class="xmas-card" id="brindis-sin-cola-de-mono">
@@ -106,7 +110,8 @@
             <p class="xmas-card-sub">Café con leche espumoso, sin el aguardiente</p>
             <p>Espumador Bialetti y un kilo de Plutonio para el café con leche de las fiestas. Con el pitcher Bialetti, todo por $74.990.</p>
             <div class="xmas-price"><strong>$58.990</strong><span class="xmas-sep">por separado <s>$62.990</s></span></div>
-            <a class="btn xmas-btn" href="https://wa.me/56982357332?text=Hola%21%20Quiero%20el%20pack%20navide%C3%B1o%20Brindis%20sin%20Cola%20de%20Mono%20%28%2458.990%29." target="_blank" rel="noopener">Pedir por WhatsApp</a>
+            <button type="button" class="btn btn-primary xmas-add" data-pack="brindis-sin-cola-de-mono">Agregar al pedido</button>
+            <a class="xmas-wa" href="https://wa.me/56982357332?text=Hola%21%20Tengo%20una%20consulta%20sobre%20el%20pack%20navide%C3%B1o%20Brindis%20sin%20Cola%20de%20Mono%20%28%2458.990%29." target="_blank" rel="noopener">Consultar por WhatsApp</a>
           </div>
         </article>
         <article class="xmas-card" id="salvavidas-del-amigo-secreto">
@@ -117,7 +122,8 @@
             <p class="xmas-card-sub">El regalo de último minuto que sí queda bien</p>
             <p>Plutonio, Café 27 o Valentina, en grano o molido, con lazo rojo y tarjeta navideña escrita a mano. 250 g a $12.990 o el kilo a $33.990 (Plutonio o Café 27).</p>
             <div class="xmas-price"><strong>Desde $12.990</strong><span class="xmas-sep">el kilo, $33.990</span></div>
-            <a class="btn xmas-btn" href="https://wa.me/56982357332?text=Hola%21%20Quiero%20el%20Salvavidas%20del%20Amigo%20Secreto.%20Caf%C3%A9%3A%20___%20%C2%B7%20formato%20250%20g%20o%201%20kg%20%C2%B7%20en%20grano%20o%20molido." target="_blank" rel="noopener">Pedir por WhatsApp</a>
+            <button type="button" class="btn btn-primary xmas-add" data-pack="salvavidas-del-amigo-secreto">Agregar al pedido</button>
+            <a class="xmas-wa" href="https://wa.me/56982357332?text=Hola%21%20Tengo%20una%20consulta%20sobre%20el%20Salvavidas%20del%20Amigo%20Secreto." target="_blank" rel="noopener">Consultar por WhatsApp</a>
           </div>
         </article>
       </div>
@@ -125,15 +131,78 @@
       <div class="xmas-how">
         <h2 class="section-title">¿Cómo pedir?</h2>
         <ol>
-          <li><strong>Elige tu pack</strong> y toca “Pedir por WhatsApp”.</li>
-          <li><strong>Te respondemos</strong> para confirmar stock, pago y entrega.</li>
-          <li><strong>Recíbelo</strong> antes de Navidad: despacho $4.000 o retiro gratis en Ñuñoa.</li>
+          <li><strong>Elige tu pack</strong> y toca “Agregar al pedido”. Puedes sumar también cafés del catálogo.</li>
+          <li><strong>Paga en la web</strong> con Webpay, en “Mi pedido”. El despacho cuesta $4.000 y el retiro en Ñuñoa es gratis.</li>
+          <li><strong>Te confirmamos</strong> por correo o WhatsApp y lo recibes antes de Navidad.</li>
         </ol>
-        <p>¿Prefieres otro canal? Escríbenos a <a href="https://www.instagram.com/lcafechile" target="_blank" rel="noopener">@lcafechile</a> o a lcafechile@gmail.com.</p>
+        <p>¿Dudas o prefieres comprar directo? Escríbenos por <a href="https://wa.me/56982357332" target="_blank" rel="noopener">WhatsApp</a>, a <a href="https://www.instagram.com/lcafechile" target="_blank" rel="noopener">@lcafechile</a> o a lcafechile@gmail.com.</p>
+        <a href="index.html#pedido" class="btn btn-primary">Ir a mi pedido</a>
         <a href="index.html#productos" class="btn btn-secondary">Ver todo el catálogo</a>
       </div>
     </div>
   </section>
+
+
+  <div class="product-modal" id="packModal">
+    <div class="product-modal-overlay" data-pack-close></div>
+    <div class="product-modal-content">
+      <button class="product-modal-close" data-pack-close aria-label="Cerrar">&times;</button>
+      <img src="" alt="" class="product-modal-img pack-modal-img" id="packImg">
+      <div class="product-modal-body">
+        <h5 class="product-modal-title" id="packTitle"></h5>
+        <p class="product-modal-desc" id="packDesc"></p>
+        <div id="packVariantBox" hidden>
+          <p class="modal-label">Pack</p>
+          <div class="product-modal-options">
+            <label class="product-option"><input type="radio" name="packVariant" value="0"><span>Espumador + café</span></label>
+            <label class="product-option"><input type="radio" name="packVariant" value="1"><span>Con pitcher</span></label>
+          </div>
+        </div>
+        <div id="packCoffeeBox" hidden>
+          <p class="modal-label">Café</p>
+          <div class="product-modal-options">
+            <label class="product-option"><input type="radio" name="packCoffee" value="Plutonio"><span>Plutonio</span></label>
+            <label class="product-option"><input type="radio" name="packCoffee" value="Café 27"><span>Café 27</span></label>
+            <label class="product-option"><input type="radio" name="packCoffee" value="Valentina"><span>Valentina</span></label>
+          </div>
+          <p class="modal-label">Formato</p>
+          <div class="product-modal-options">
+            <label class="product-option"><input type="radio" name="packSize" value="250"><span>250 g · $12.990</span></label>
+            <label class="product-option"><input type="radio" name="packSize" value="kg"><span>1 kg · $33.990</span></label>
+          </div>
+          <p class="pack-note" id="packSizeNote" hidden>Valentina viene solo en 250 g.</p>
+        </div>
+        <div id="packGrindBox">
+          <p class="modal-label">¿Cómo quieres el café?</p>
+          <div class="grind-options grind-type">
+            <label class="grind-option"><input type="radio" name="packGrindType" value="grano"><strong>Grano entero</strong><small>Para moler en casa</small></label>
+            <label class="grind-option"><input type="radio" name="packGrindType" value="molido"><strong>Molido</strong><small>Listo para preparar</small></label>
+          </div>
+          <div class="grind-levels" id="packGrindLevels" hidden>
+            <p class="modal-label">Tipo de molienda</p>
+            <div class="grind-options">
+              <label class="grind-option"><input type="radio" name="packGrindLevel" value="Molido fino"><strong>Fino</strong><small>Espresso · Turca</small></label>
+              <label class="grind-option"><input type="radio" name="packGrindLevel" value="Molido medio"><strong>Medio</strong><small>Moka · Chemex</small></label>
+              <label class="grind-option"><input type="radio" name="packGrindLevel" value="Molido grueso"><strong>Grueso</strong><small>Prensa francesa</small></label>
+            </div>
+          </div>
+        </div>
+        <p class="pack-note" id="packFixedGrind" hidden>El café va en grano, para molerlo con el molinillo del pack.</p>
+        <div class="product-modal-price" id="packPrice"></div>
+        <div class="product-modal-actions">
+          <div class="qty-control">
+            <button type="button" id="packQtyDec" aria-label="Quitar uno">−</button>
+            <span id="packQty">1</span>
+            <button type="button" id="packQtyInc" aria-label="Agregar uno">+</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="packAdd">Agregar al pedido</button>
+        </div>
+        <p class="pack-note" id="packMax"></p>
+      </div>
+    </div>
+  </div>
+
+  <a href="index.html#pedido" class="toast" id="toast" role="status"></a>
 
   <footer class="footer">
     <div class="container">
@@ -146,6 +215,7 @@
     </div>
   </footer>
 
-  <script src="navidad.js?v=20261213a"></script>
+  <script src="navidad.js?v=20261213b"></script>
+  <script src="packs.js?v=20261213b"></script>
 </body>
 </html>
