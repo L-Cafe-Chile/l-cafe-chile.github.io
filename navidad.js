@@ -29,6 +29,8 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !popup.hidden) close();
   });
+  // Quien llega a pagar desde un pack (index.html#pedido) no ve el banner encima del carrito
+  if (location.hash === '#pedido') closed = true;
   if (!closed) {
     setTimeout(function () {
       popup.hidden = false;
