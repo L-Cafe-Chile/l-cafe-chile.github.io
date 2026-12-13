@@ -1,4 +1,4 @@
-// Campaña de Navidad 2026: banner emergente en la portada y menú en navidad.html
+// Sale navideño 2026: banner emergente en la portada y menú en navidad.html
 (function () {
   // Menú móvil en navidad.html (en index lo maneja script.js)
   if (document.body.dataset.page === 'navidad') {
