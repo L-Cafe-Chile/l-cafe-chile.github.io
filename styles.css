@@ -644,7 +644,7 @@ body {
   }
 
   .nav-menu.active {
-    max-height: 360px;
+    max-height: 420px;
     border-bottom: 1px solid rgba(62, 39, 35, 0.1);
   }
 
@@ -1431,4 +1431,141 @@ body.modal-open {
 .product-modal-title {
   font-family: 'Playfair Display', serif;
   font-size: 1.5rem;
+}
+
+
+/* =========================================================
+   Campaña de Navidad 2026 (banner, pestaña, sección y logo)
+   ========================================================= */
+:root {
+  --xmas-red: #B3261E;
+  --xmas-red-dark: #8E1B15;
+  --xmas-green: #2E6B3A;
+  --xmas-gold: #D6B06E;
+}
+
+/* Adorno navideño en el logo */
+.nav-logo, .hero-logo-card, .footer-logo-card { position: relative; }
+.nav-logo::after, .hero-logo-card::after, .footer-logo-card::after {
+  content: '';
+  position: absolute;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'%3E%3Cpath d='M31 30 L24 27 L22 21 L16 22 L13 16 L7 17 L4 11 L10 22 L6 27 L12 29 L13 35 L20 33 L24 38 Z' fill='%232E6B3A'/%3E%3Cpath d='M33 30 L40 27 L42 21 L48 22 L51 16 L57 17 L60 11 L54 22 L58 27 L52 29 L51 35 L44 33 L40 38 Z' fill='%233C8A4B'/%3E%3Ccircle cx='26' cy='35' r='6' fill='%23B71C1C'/%3E%3Ccircle cx='38' cy='35' r='6' fill='%23C62828'/%3E%3Ccircle cx='32' cy='27' r='6.5' fill='%23D32F2F'/%3E%3Ccircle cx='30' cy='25' r='1.8' fill='%23fff' fill-opacity='.7'/%3E%3C/svg%3E") no-repeat center / contain;
+  pointer-events: none;
+}
+.nav-logo::after { width: 30px; height: 23px; right: -16px; top: 2px; transform: rotate(18deg); }
+.hero-logo-card::after { width: 84px; height: 63px; right: -30px; top: -22px; transform: rotate(18deg); }
+.footer-logo-card::after { width: 34px; height: 26px; right: -14px; top: -10px; transform: rotate(18deg); }
+
+/* Pestaña "Navidad" del menú */
+.nav-menu a.nav-xmas {
+  color: var(--white);
+  background: var(--xmas-red);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.nav-menu a.nav-xmas:hover { background: var(--xmas-red-dark); color: var(--white); }
+.nav-menu a.nav-xmas::after { display: none; }
+@media (max-width: 768px) {
+  .nav-menu a.nav-xmas { border-radius: 0; padding: 16px; }
+}
+
+/* Cinta navideña en la portada */
+.hero-xmas {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 28px;
+  padding: 12px 22px;
+  background: var(--xmas-red);
+  color: var(--white);
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 1.05rem;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  transition: transform .2s, background .2s;
+}
+.hero-xmas strong { font-family: 'Playfair Display', serif; font-size: 1.3rem; }
+.hero-xmas span { font-weight: 700; color: #FFE7A3; }
+.hero-xmas:hover { background: var(--xmas-red-dark); transform: translateY(-2px); }
+.hero-xmas + .btn { display: block; width: max-content; margin: 22px auto 0; }
+
+/* Banner emergente */
+.xmas-popup { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.xmas-popup[hidden] { display: none; }
+.xmas-popup-overlay { position: absolute; inset: 0; background: rgba(30, 15, 10, .72); }
+.xmas-popup-card {
+  position: relative;
+  width: min(460px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background: var(--cream-light);
+  border-radius: 14px;
+  border-top: 8px solid var(--xmas-red);
+  padding: 22px 22px 16px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,.4);
+  animation: xmasPop .35s ease-out;
+}
+@keyframes xmasPop { from { transform: translateY(20px) scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
+.xmas-popup-card h2 { font-family: 'Playfair Display', serif; font-size: 2rem; line-height: 1.15; color: var(--coffee-dark); margin: 4px 0 14px; }
+.xmas-popup-img img { display: block; width: 100%; height: auto; max-height: 52vh; object-fit: contain; border-radius: 8px; }
+.xmas-popup-text { margin: 12px 0 14px; color: var(--text); font-size: 1.05rem; }
+.xmas-popup-cta { display: block; width: 100%; font-size: 1.05rem; background: var(--xmas-red); color: var(--white); }
+.xmas-popup-cta:hover { background: var(--xmas-red-dark); box-shadow: none; }
+.xmas-popup-later { margin-top: 10px; background: none; border: none; color: var(--text-light); text-decoration: underline; cursor: pointer; font-size: .95rem; }
+.xmas-popup-close { position: absolute; top: 6px; right: 10px; background: none; border: none; font-size: 2rem; line-height: 1; color: var(--coffee); cursor: pointer; }
+.xmas-kicker { font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: .85rem; color: var(--xmas-red); }
+body.xmas-popup-open { overflow: hidden; }
+
+/* Página de packs navideños */
+.xmas-hero {
+  position: relative;
+  padding: 140px 0 70px;
+  text-align: center;
+  color: var(--cream);
+  background:
+    radial-gradient(circle at 15% 30%, rgba(214,176,110,.18) 0%, transparent 45%),
+    radial-gradient(circle at 85% 70%, rgba(179,38,30,.35) 0%, transparent 50%),
+    linear-gradient(135deg, var(--coffee-dark) 0%, #4A1E17 60%, var(--xmas-red-dark) 100%);
+  overflow: hidden;
+}
+.xmas-lights {
+  position: absolute; left: 0; right: 0; top: 70px; height: 26px;
+  background:
+    radial-gradient(circle, #F2C94C 0 5px, transparent 6px) 0 6px / 90px 26px repeat-x,
+    radial-gradient(circle, #E53935 0 5px, transparent 6px) 30px 10px / 90px 26px repeat-x,
+    radial-gradient(circle, #43A047 0 5px, transparent 6px) 60px 6px / 90px 26px repeat-x;
+  filter: drop-shadow(0 0 6px rgba(255,220,120,.7));
+}
+.xmas-hero .xmas-kicker { color: var(--xmas-gold); }
+.xmas-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 8vw, 4.8rem); line-height: 1.05; margin: 8px 0 14px; }
+.xmas-lead { font-size: 1.2rem; max-width: 640px; margin: 0 auto 22px; opacity: .95; }
+.xmas-chips { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 30px; }
+.xmas-chips li { border: 1px solid rgba(245,240,232,.45); border-radius: 999px; padding: 6px 14px; font-size: .95rem; }
+.xmas-section { background: #EFE4D2; }
+.xmas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px; }
+.xmas-card { background: var(--cream-light); border-radius: 12px; overflow: hidden; box-shadow: 0 6px 22px rgba(62,39,35,.12); display: flex; flex-direction: column; scroll-margin-top: 90px; }
+.xmas-card-img img { display: block; width: 100%; height: auto; }
+.xmas-card-body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.xmas-card-body h3 { font-family: 'Playfair Display', serif; font-size: 1.55rem; color: var(--coffee-dark); line-height: 1.2; }
+.xmas-card-sub { font-style: italic; color: var(--text-light); margin-top: -4px; }
+.xmas-stock { align-self: flex-start; background: var(--xmas-green); color: var(--white); font-size: .78rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; }
+.xmas-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: auto; padding-top: 6px; }
+.xmas-price strong { font-family: 'Playfair Display', serif; font-size: 1.9rem; color: var(--xmas-red); }
+.xmas-sep { color: var(--text-light); font-size: .95rem; }
+.xmas-btn { background: #25D366; color: #fff; text-align: center; }
+.xmas-btn:hover { background: #1EB457; transform: translateY(-2px); }
+.xmas-how { margin: 60px auto 0; max-width: 680px; text-align: center; }
+.xmas-how ol { text-align: left; margin: 10px auto 18px; padding-left: 22px; max-width: 520px; display: grid; gap: 8px; }
+.xmas-how .section-title { margin-bottom: 24px; }
+.xmas-how p { margin-bottom: 22px; }
+.xmas-how a:not(.btn) { color: var(--xmas-red); }
+@media (max-width: 480px) {
+  .xmas-hero { padding-top: 120px; }
+  .xmas-grid { grid-template-columns: 1fr; }
+  .hero-xmas { font-size: .95rem; padding: 10px 14px; }
+  .hero-logo-card::after { width: 60px; height: 45px; right: -22px; top: -16px; }
 }
