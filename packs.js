@@ -9,7 +9,7 @@
     'uno-pa-ti-uno-pa-mi': { name: "Pack Uno pa' ti, uno pa' mí", price: 19990, max: 1,
       contents: '2 vasos doble vidrio + Plutonio 250 g' },
     'molienda-de-nochebuena': { name: 'Pack Molienda de Nochebuena', price: 37990, max: 1,
-      contents: 'Molinillo Bialetti + Plutonio 250 g', fixedGrind: 'Grano entero' },
+      contents: 'Molinillo Bialetti + Plutonio 250 g', fixedGrind: 'Grano entero', soldOut: true },
     'brindis-sin-cola-de-mono': { name: 'Pack Brindis sin Cola de Mono', price: 58990, max: 1,
       contents: 'Espumador Bialetti + Plutonio 1 kg',
       variants: [
@@ -83,6 +83,7 @@
   function setQty(v) { qty = Math.max(1, Math.min(current.max, v)); el('packQty').textContent = qty; }
 
   function open(id) {
+    if (!PACKS[id] || PACKS[id].soldOut) return;
     current = PACKS[id];
     var card = document.getElementById(id);
     el('packImg').src = card.querySelector('.xmas-card-img img').src;
@@ -122,6 +123,7 @@
     var cart = load();
     var same = cart.filter(function (i) { return i.name === current.name; })
                    .reduce(function (n, i) { return n + i.qty; }, 0);
+    if (current.soldOut) { close(); return; }
     var room = current.max - same;
     if (room <= 0) { toast('Ya tienes el máximo de este pack en tu pedido · Ver mi pedido →'); close(); return; }
     var add = Math.min(qty, room);
@@ -137,6 +139,14 @@
   var t; function toast(msg) {
     var box = el('toast'); box.textContent = msg; box.classList.add('show');
     clearTimeout(t); t = setTimeout(function () { box.classList.remove('show'); }, 5000);
+  }
+  // Packs agotados: se quitan de pedidos que ya los tenían guardados
+  var soldOutNames = Object.keys(PACKS).filter(function (k) { return PACKS[k].soldOut; })
+    .map(function (k) { return PACKS[k].name; });
+  if (soldOutNames.length) {
+    var saved = load();
+    var kept = saved.filter(function (i) { return soldOutNames.indexOf(i.name) === -1; });
+    if (kept.length !== saved.length) save(kept);
   }
   updateCount();
 })();

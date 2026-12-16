@@ -173,6 +173,8 @@ function emailjsReady() {
 
 if (emailjsReady()) emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
 const CART_KEY = 'lcafe-cart';
+// Packs navideños agotados: no se pueden pedir aunque hayan quedado guardados en el carrito
+const SOLD_OUT_ITEMS = ['Pack Molienda de Nochebuena'];
 const PICKUP_LABEL = 'retiro en local (Hamburgo 1155, Ñuñoa)';
 const CONFIRM_PAGE_URL = 'https://lcafe.cl/confirmar.html';
 
@@ -206,7 +208,7 @@ let toastTimer;
 function loadCart() {
   try {
     const saved = JSON.parse(localStorage.getItem(CART_KEY));
-    return Array.isArray(saved) ? saved : [];
+    return Array.isArray(saved) ? saved.filter(i => !SOLD_OUT_ITEMS.includes(i.name)) : [];
   } catch (e) {
     return [];
   }

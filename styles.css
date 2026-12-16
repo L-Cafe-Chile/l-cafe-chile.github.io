@@ -1553,6 +1553,21 @@ body.xmas-popup-open { overflow: hidden; }
 .xmas-card-body h3 { font-family: 'Playfair Display', serif; font-size: 1.55rem; color: var(--coffee-dark); line-height: 1.2; }
 .xmas-card-sub { font-style: italic; color: var(--text-light); margin-top: -4px; }
 .xmas-stock { align-self: flex-start; background: var(--xmas-green); color: var(--white); font-size: .78rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; }
+.xmas-stock-out { background: var(--xmas-red); }
+/* Pack agotado: tarjeta atenuada, sin pedido ni consulta */
+.xmas-soldout { position: relative; }
+.xmas-soldout .xmas-card-img { position: relative; display: block; }
+.xmas-soldout .xmas-card-img img { filter: grayscale(.85); opacity: .55; }
+.xmas-soldout .xmas-card-img::after {
+  content: 'Agotado';
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-8deg);
+  background: var(--xmas-red); color: var(--white);
+  font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; letter-spacing: 1px;
+  padding: 8px 26px; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.25);
+}
+.xmas-soldout .xmas-card-body > *:not(.xmas-stock) { opacity: .6; }
+.xmas-soldout .xmas-price strong { text-decoration: line-through; }
+.xmas-soldout .xmas-add[disabled] { background: #9E9E9E; border-color: #9E9E9E; color: var(--white); cursor: not-allowed; transform: none; box-shadow: none; }
 .xmas-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: auto; padding-top: 6px; }
 .xmas-price strong { font-family: 'Playfair Display', serif; font-size: 1.9rem; color: var(--xmas-red); }
 .xmas-sep { color: var(--text-light); font-size: .95rem; }

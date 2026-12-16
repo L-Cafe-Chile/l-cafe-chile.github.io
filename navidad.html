@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261213b">
+  <link rel="stylesheet" href="styles.css?v=20261216a">
 </head>
 <body data-page="navidad">
 
@@ -90,16 +90,15 @@
             <a class="xmas-wa" href="https://wa.me/56982357332?text=Hola%21%20Tengo%20una%20consulta%20sobre%20el%20pack%20navide%C3%B1o%20Uno%20pa%27%20ti%2C%20uno%20pa%27%20m%C3%AD%20%28%2419.990%29." target="_blank" rel="noopener">Consultar por WhatsApp</a>
           </div>
         </article>
-        <article class="xmas-card" id="molienda-de-nochebuena">
-          <a href="navidad/molienda-de-nochebuena.jpg" target="_blank" rel="noopener" class="xmas-card-img"><img src="navidad/molienda-de-nochebuena.jpg" alt="Pack Molienda de Nochebuena" loading="lazy" width="1080" height="1350"></a>
+        <article class="xmas-card xmas-soldout" id="molienda-de-nochebuena">
+          <a href="navidad/molienda-de-nochebuena.jpg" target="_blank" rel="noopener" class="xmas-card-img" aria-label="Pack Molienda de Nochebuena (agotado)"><img src="navidad/molienda-de-nochebuena.jpg" alt="Pack Molienda de Nochebuena" loading="lazy" width="1080" height="1350"></a>
           <div class="xmas-card-body">
-            <span class="xmas-stock">Unidad única</span>
+            <span class="xmas-stock xmas-stock-out">Agotado</span>
             <h3>Molienda de Nochebuena</h3>
             <p class="xmas-card-sub">Molido en casa, justo antes de preparar</p>
             <p>Molinillo manual Bialetti y 250 g de Plutonio en grano. Moler justo antes de preparar cambia la taza.</p>
             <div class="xmas-price"><strong>$37.990</strong><span class="xmas-sep">por separado <s>$41.980</s></span></div>
-            <button type="button" class="btn btn-primary xmas-add" data-pack="molienda-de-nochebuena">Agregar al pedido</button>
-            <a class="xmas-wa" href="https://wa.me/56982357332?text=Hola%21%20Tengo%20una%20consulta%20sobre%20el%20pack%20navide%C3%B1o%20Molienda%20de%20Nochebuena%20%28%2437.990%29." target="_blank" rel="noopener">Consultar por WhatsApp</a>
+            <button type="button" class="btn btn-primary xmas-add" disabled aria-disabled="true">Agotado</button>
           </div>
         </article>
         <article class="xmas-card" id="brindis-sin-cola-de-mono">
@@ -216,6 +215,6 @@
   </footer>
 
   <script src="navidad.js?v=20261213d"></script>
-  <script src="packs.js?v=20261213b"></script>
+  <script src="packs.js?v=20261216a"></script>
 </body>
 </html>
