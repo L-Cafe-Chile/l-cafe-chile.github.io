@@ -134,7 +134,7 @@ function closeProductModal() {
   document.body.classList.remove('modal-open');
 }
 
-document.querySelectorAll('.product-card').forEach(card => {
+document.querySelectorAll('.product-card:not(.accessory-card)').forEach(card => {
   card.style.cursor = 'pointer';
   card.addEventListener('click', () => openProductModal(card));
 });
@@ -287,6 +287,30 @@ document.getElementById('modalAddToCart').addEventListener('click', () => {
   renderCart();
   closeProductModal();
   showToast(`${name} (${size}, ${grind.toLowerCase()}) agregado · Ver mi pedido →`);
+});
+
+// Accesorios: se agregan directo al pedido, sin molienda, con tope según el stock
+document.querySelectorAll('.accessory-card .accessory-add').forEach(button => {
+  button.addEventListener('click', () => {
+    const card = button.closest('.accessory-card');
+    const name = card.dataset.name;
+    const price = Number(card.dataset.price);
+    const max = Number(card.dataset.max) || 1;
+    const existing = cart.find(item => item.name === name);
+    if (existing && existing.qty >= max) {
+      showToast(`Ya tienes ${max === 1 ? 'la única unidad' : 'todas las unidades'} de ${name} en tu pedido · Ver mi pedido →`);
+      return;
+    }
+    if (existing) {
+      existing.qty += 1;
+      existing.max = max;
+    } else {
+      cart.push({ name, size: 'Unidad', grind: null, price, qty: 1, max });
+    }
+    saveCart();
+    renderCart();
+    showToast(`${name} agregado · Ver mi pedido →`);
+  });
 });
 
 cartItemsEl.addEventListener('click', (e) => {

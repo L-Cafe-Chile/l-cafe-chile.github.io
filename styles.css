@@ -1432,3 +1432,17 @@ body.modal-open {
   font-family: 'Playfair Display', serif;
   font-size: 1.5rem;
 }
+
+/* Accesorios (se agregan directo al pedido) */
+.accessory-card .product-img { object-fit: contain; background: var(--white); }
+.accessory-stock {
+  align-self: flex-start;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  color: var(--coffee-medium);
+  margin: auto 0 6px;
+}
+.accessory-card .product-tag-price { font-size: 1.1rem; margin-bottom: 14px; }
+.accessory-add { width: 100%; }
