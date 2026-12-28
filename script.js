@@ -173,8 +173,8 @@ function emailjsReady() {
 
 if (emailjsReady()) emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
 const CART_KEY = 'lcafe-cart';
-// Packs navideños agotados: no se pueden pedir aunque hayan quedado guardados en el carrito
-const SOLD_OUT_ITEMS = ['Pack Molienda de Nochebuena'];
+// Packs navideños 2026 (campaña cerrada): se quitan de los pedidos que los tenían guardados en el carrito
+const SOLD_OUT_ITEMS = ['Pack Noche de Filtro', 'Pack Sobremesa del 24', "Pack Uno pa' ti, uno pa' mí", 'Pack Molienda de Nochebuena', 'Pack Brindis sin Cola de Mono', 'Salvavidas del Amigo Secreto'];
 const PICKUP_LABEL = 'retiro en local (Hamburgo 1155, Ñuñoa)';
 const CONFIRM_PAGE_URL = 'https://lcafe.cl/confirmar.html';
 
