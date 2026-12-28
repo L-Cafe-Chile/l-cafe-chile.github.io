@@ -1434,7 +1434,7 @@ body.modal-open {
 }
 
 /* Accesorios (se agregan directo al pedido) */
-.accessory-card .product-img { object-fit: contain; background: var(--white); }
+.accessory-card .product-img { height: auto; object-fit: contain; background: var(--white); }
 .accessory-stock {
   align-self: flex-start;
   font-size: .78rem;
